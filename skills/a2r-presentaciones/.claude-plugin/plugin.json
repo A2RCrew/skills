@@ -1,0 +1,10 @@
+{
+  "name": "a2r-presentaciones",
+  "description": "Presentaciones de A2R con el modelo de marca fijo: lienzo animado 1920x1080, temas azul, oscuro y claro, transiciones Box Frame y Expanding Shapes, pasos por clic, paginación, sonido y vista de presentador. Adapta contenido y animaciones al tipo elegido (comercial, interna o tutorial) y entrega un único index.html.",
+  "version": "1.0.0",
+  "author": {
+    "name": "A2RCrew"
+  },
+  "dependencies": ["a2r-brand-voice"],
+  "keywords": ["a2r", "presentaciones", "deck", "diapositivas", "slides", "comercial", "interna", "tutorial", "marca"]
+}

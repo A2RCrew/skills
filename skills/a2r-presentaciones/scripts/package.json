@@ -1,0 +1,6 @@
+{
+  "name": "a2r-presentaciones-scripts",
+  "private": true,
+  "type": "module",
+  "dependencies": { "playwright-core": "^1.48.0" }
+}
