@@ -1,0 +1,10 @@
+{
+  "name": "a2r-documentos",
+  "description": "Documentos de A2R con la plantilla corporativa de Google Docs (con portada o sin portada) y el texto en la voz de marca. Entrega Word, PDF y Google Docs, generados en local con LibreOffice.",
+  "version": "1.0.0",
+  "author": {
+    "name": "A2RCrew"
+  },
+  "dependencies": ["a2r-brand-voice"],
+  "keywords": ["a2r", "documentos", "docx", "word", "pdf", "plantilla", "portada", "informe", "propuesta"]
+}
