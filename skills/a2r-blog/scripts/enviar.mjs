@@ -181,6 +181,17 @@ const main = async () => {
 	if (categoria && categoria !== true) cuerpo.category = categoria;
 	if (dado.slug && dado.slug !== true) cuerpo.slug = dado.slug;
 
+	/*
+	 * La foto destacada es obligatoria para publicar, así que un artículo que
+	 * llega sin ella deja el trabajo a medias: alguien tiene que ir al panel a
+	 * buscar una. Se sube antes con `foto.mjs`, que devuelve este número.
+	 */
+	if (dado["foto-id"] && dado["foto-id"] !== true) {
+		const id = Number(dado["foto-id"]);
+		if (!Number.isInteger(id)) salir("--foto-id tiene que ser el número que devuelve foto.mjs.");
+		cuerpo.fotoDestacada = id;
+	}
+
 	let res;
 	try {
 		res = await fetch(`${base}${RUTA}`, {
@@ -202,7 +213,13 @@ const main = async () => {
 
 	console.log("\nEnviado. Está en el panel como borrador, sin publicar.");
 	if (respuesta?.slug) console.log(`Dirección: ${respuesta.slug}`);
-	console.log("Falta revisarlo, ponerle foto, traducirlo y publicarlo desde el panel.\n");
+	if (cuerpo.fotoDestacada)
+		console.log("Falta revisarlo, traducirlo y publicarlo desde el panel.\n");
+	else
+		console.log(
+			"Va sin foto destacada, y el gestor no deja publicar sin ella:\n" +
+				"alguien tendrá que ponerle una en el panel antes de nada.\n",
+		);
 };
 
 main();

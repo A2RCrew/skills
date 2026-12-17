@@ -52,7 +52,35 @@ te lo pide; si no dice ninguna, el scratchpad).
 - El **título** y la **entradilla** no van en el cuerpo: son campos aparte. La entradilla
   es una frase, la que se lee en la tarjeta del listado.
 
-## Paso 3 · Revisa con quien te lo pidió
+## Paso 3 · Las fotos
+
+**Un artículo sin foto destacada no se puede publicar**: el campo es obligatorio en el
+gestor. Si lo mandas sin ella, el artículo se queda atascado en el panel hasta que alguien
+vaya a buscarle una. Propónla tú.
+
+```bash
+node <SKILL>/scripts/foto.mjs --proponer \
+  --titulo "…" --entradilla "…" --salida portada.webp
+```
+
+La guarda en disco. **Enséñasela a quien te lo pidió antes de subirla**: una portada la
+elige una persona, y una foto que nadie ha visto no es una propuesta. Si no convence,
+vuelve a pedirla; cuesta céntimos. Cuando valga:
+
+```bash
+node <SKILL>/scripts/foto.mjs --subir portada.webp --alt "lo que se ve en la foto"
+```
+
+Devuelve el identificador del medio, que es lo que se le pasa luego a `enviar.mjs`.
+
+**El texto alternativo describe lo que se ve; no repite el título.** Es obligatorio y es lo
+que lee quien no puede ver la foto. «Qué mide de verdad un motor adaptativo» no describe
+nada. «Dos estudiantes trabajando con un portátil junto a una ventana» sí.
+
+Si el artículo pide alguna imagen más dentro del cuerpo, se sube igual y su identificador
+va en el marcador `![texto](medio:ID)` que explica `references/formato.md`.
+
+## Paso 4 · Revisa con quien te lo pidió
 
 Enséñalo entero. Recoge correcciones, aplícalas y vuelve a enseñarlo. Las vueltas que
 hagan falta: revisar no cuesta nada y mandar un borrador flojo cuesta el tiempo de quien
@@ -62,13 +90,13 @@ Si te traen un texto suyo en vez de pedirte que escribas, **no reescribas el fon
 Corrige la voz con `a2r-brand-voice` y respeta su orden, sus argumentos y sus cifras. Si
 algo de fondo chirría, dilo en vez de cambiarlo.
 
-## Paso 4 · Pasa el checklist
+## Paso 5 · Pasa el checklist
 
 Antes de enviar, pasa los **17 puntos** de `references/linea-editorial.md`. Si alguno no
 se cumple, dilo y corrige. No mandes un artículo que no los pase: el panel no los
 comprueba, y quien revisa allí se fía de que vengan pasados.
 
-## Paso 5 · Envía
+## Paso 6 · Envía
 
 Solo cuando te den el visto bueno. **Nunca publica**: lo que llega al panel es un borrador.
 
@@ -77,6 +105,7 @@ node <SKILL>/scripts/enviar.mjs \
   --titulo "Qué mide de verdad un motor adaptativo" \
   --entradilla "Señales, umbrales y decisiones, contados sin misticismo." \
   --categoria que-mide-el-motor \
+  --foto-id 17 \
   --fichero articulo.md
 ```
 
@@ -92,15 +121,16 @@ Necesita dos variables de entorno:
 | Variable | Qué es |
 |---|---|
 | `BLOG_CMS_URL` | La dirección del blog, por ejemplo `https://a2r.com` |
-| `BLOG_INTAKE_SECRET` | El secreto compartido con el gestor |
+| `BRAND_VOICE_URL` | De dónde sale la foto, por ejemplo `https://voice.a2r.com` |
+| `BLOG_INTAKE_SECRET` | El secreto compartido, lo usan los dos |
 
 Si no están, el script lo dice y no manda nada.
 
 ## Qué pasa después, y no lo haces tú
 
-En el panel, una persona revisa el borrador, le pone la **foto**, confirma la
-**categoría**, le da a **«Traducir a los demás idiomas»** y marca las traducciones con
-**«Dar por buenas las traducciones»** antes de publicar. Dilo al terminar, para que quien
+En el panel, una persona revisa el borrador, confirma la **categoría** y la **foto**, le
+da a **«Traducir a los demás idiomas»** y marca las traducciones con **«Dar por buenas
+las traducciones»** antes de publicar. Dilo al terminar, para que quien
 te lo pidió sepa que el artículo todavía no está en la web.
 
 ## Límites que conviene conocer
