@@ -6,7 +6,7 @@ description: Genera documentos de A2R (informes, propuestas, memorias, actas, do
 # a2r-documentos
 
 Hace documentos con la **identidad corporativa de A2R** a partir de dos plantillas de Google
-Docs, y escribe el texto con la **voz de marca** (`a2r-brand-voice`). El resultado sale en
+Docs, y escribe —o corrige— el texto con la **voz de marca** (`a2r-brand-voice`). El resultado sale en
 Word, en PDF o en Google Docs.
 
 No maquetes a mano. Tu trabajo es redactar el contenido en Markdown y pasarlo por
@@ -54,8 +54,12 @@ dice ninguna, el scratchpad).
   - Carga `a2r-brand-voice` y aplica sus reglas: tuteo y «nosotros», frases cortas, titulares
     sin punto final, mayúsculas solo donde toca, sin muletillas.
   - Escribe primero lo que el lector necesita saber.
-- **Si el texto es suyo:** no lo reescribas. Corrige solo lo que el usuario pida. Puedes
-  ordenarlo en apartados si hace falta, pero cuéntalo.
+- **Si el texto es suyo:** carga igualmente `a2r-brand-voice` y corrígelo con sus reglas.
+  Corriges la voz, no el contenido: tuteo y «nosotros», frases cortas, titulares sin punto
+  final, mayúsculas solo donde toca, sin muletillas, sin palabras prohibidas y sin emojis.
+  Lo que dice el texto —su orden, sus argumentos, sus cifras— es suyo y no se toca: si crees
+  que algo de fondo debería cambiar, dilo en vez de hacerlo. Puedes ordenarlo en apartados si
+  hace falta. Al terminar, resume en dos líneas qué has corregido, para que pueda revisarlo.
 
 Estructura que entiende el script:
 
