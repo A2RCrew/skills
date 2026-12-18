@@ -48,7 +48,9 @@ te lo pide; si no dice ninguna, el scratchpad).
 - Sigue la anatomía: gancho, argumento en capas, al menos dos tipos de evidencia, cierre
   que mira adelante y no vende.
 - Respeta el formato de `references/formato.md`. En particular: **cada apartado en `##`**,
-  nada de tablas, nada de HTML y las imágenes solo con su marcador.
+  nada de tablas, nada de HTML y las imágenes solo con su marcador. Un gráfico o un
+  diagrama va como **figura** (un bloque ```` ```figura ````): sin palabras dentro del
+  dibujo y con los colores por clase, como explica el formato.
 - El **título** y la **entradilla** no van en el cuerpo: son campos aparte. La entradilla
   es una frase, la que se lee en la tarjeta del listado.
 
@@ -143,9 +145,10 @@ te lo pidió sepa que el artículo todavía no está en la web.
 
 ## Límites que conviene conocer
 
-- **No hay figuras ni piezas interactivas.** El cuerpo no admite SVG ni nada con
-  comportamiento. Si el artículo pide un gráfico, hoy la salida es una imagen subida a
-  «Medios» y referenciada con su marcador.
+- **Figuras sí; piezas interactivas, todavía no.** Un gráfico o un diagrama va como
+  figura, con animación si hace falta, pero nada que responda al lector (botones,
+  deslizadores, cosas que se pulsan). Si el artículo lo pide, cuéntalo con una figura
+  quieta y dilo al entregar.
 - **Quién lo escribió es un dato interno.** El panel lo apunta por tu clave, pero en la
   web no sale: firma la casa.
 - **La firma pública es de la casa.** El artículo sale a nombre de A2R, que es el valor

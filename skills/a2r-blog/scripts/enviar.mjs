@@ -67,6 +67,65 @@ const EVIDENCIA = /\b(evidencia|evidence|ebidentzia)\s*:/i;
 
 const sinAcentos = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "");
 
+/* ── Las figuras ─────────────────────────────────────────────────────── */
+
+const APERTURA_FIGURA = /^```figura\s*$/;
+const CIERRE = /^```\s*$/;
+const HUECO = /data-texto="([^"]*)"/g;
+const PROHIBIDO = [
+	[/<script/i, "un <script>"],
+	[/<style/i, "un <style>"],
+	[/\sstyle=/i, "un atributo style"],
+	[/<foreignObject/i, "un <foreignObject>"],
+	[/<image/i, "un <image>"],
+	[/<a[\s>]/i, "un enlace <a>"],
+	[/\s(xlink:)?href=/i, "un href"],
+	[/\son[a-z]+=/i, "un evento on…"],
+	[/\s(fill|stroke|stop-color)="(?!none"|currentColor"|transparent"|freeze"|remove"|url\(#)/i, "un color escrito (van por clase: fig-relleno-*, fig-trazo-*, fig-parada-*)"],
+	[/<text[^>]*>[^<]*\p{L}/u, "texto escrito dentro del dibujo (va en «textos», con <text data-texto=\"clave\"/>)"],
+];
+
+/**
+ * Lo más evidente de una figura, antes de mandarla. La revisión de verdad
+ * —etiqueta a etiqueta, atributo a atributo— la hace el gestor, y si algo no
+ * pasa devuelve la lista entera. Esto es para no gastar un viaje en lo obvio.
+ */
+const revisarFigura = (json, n) => {
+	const problemas = [];
+	let datos;
+	try {
+		datos = JSON.parse(json);
+	} catch (err) {
+		return [`${n}: la figura no es un JSON válido (${err.message}).`];
+	}
+	if (!datos || typeof datos !== "object" || Array.isArray(datos))
+		return [`${n}: la figura tiene que ser un objeto JSON.`];
+
+	const { dibujo, textos = {}, descripcion } = datos;
+	if (typeof dibujo !== "string" || !/^\s*<svg[\s>]/.test(dibujo))
+		problemas.push(`${n}: a la figura le falta «dibujo», un <svg>.`);
+	else {
+		if (!/viewBox=/.test(dibujo))
+			problemas.push(`${n}: el <svg> de la figura necesita viewBox.`);
+		for (const [patron, que] of PROHIBIDO)
+			if (patron.test(dibujo)) problemas.push(`${n}: la figura lleva ${que}.`);
+	}
+	if (typeof descripcion !== "string" || !descripcion.trim())
+		problemas.push(`${n}: a la figura le falta «descripcion», lo que lee quien no puede verla.`);
+	if (!textos || typeof textos !== "object" || Array.isArray(textos))
+		problemas.push(`${n}: «textos» es un objeto de clave a texto.`);
+	else if (typeof dibujo === "string") {
+		const huecos = new Set([...dibujo.matchAll(HUECO)].map((m) => m[1]));
+		for (const clave of huecos)
+			if (typeof textos[clave] !== "string" || !textos[clave].trim())
+				problemas.push(`${n}: el hueco «${clave}» no tiene texto en «textos».`);
+		for (const clave of Object.keys(textos))
+			if (!huecos.has(clave))
+				problemas.push(`${n}: el texto «${clave}» no tiene hueco: falta <text data-texto="${clave}"/>.`);
+	}
+	return problemas;
+};
+
 /**
  * Qué le pasa a este cuerpo. Devuelve una lista de problemas con su línea.
  *
@@ -77,10 +136,26 @@ export const revisar = (markdown) => {
 	const problemas = [];
 	const lineas = markdown.split("\n");
 	let hayApartado = false;
+	/* Dentro de una figura, el resto de reglas no aplica: es JSON, no Markdown. */
+	let figura = null;
 
 	lineas.forEach((linea, i) => {
 		const n = i + 1;
 		const limpia = linea.trim();
+
+		if (figura) {
+			if (CIERRE.test(limpia)) {
+				problemas.push(...revisarFigura(figura.json.join("\n"), figura.desde));
+				figura = null;
+			} else figura.json.push(linea);
+			return;
+		}
+		if (APERTURA_FIGURA.test(limpia)) {
+			if (linea !== limpia)
+				problemas.push(`${n}: el bloque de la figura tiene que empezar al principio de la línea.`);
+			figura = { desde: n, json: [] };
+			return;
+		}
 
 		if (/^#\s/.test(limpia))
 			problemas.push(`${n}: un «#» de primer nivel. El título del artículo es un campo aparte; los apartados van en «##».`);
@@ -107,6 +182,9 @@ export const revisar = (markdown) => {
 			}
 		}
 	});
+
+	if (figura)
+		problemas.push(`${figura.desde}: la figura no se cierra: falta la línea \`\`\` del final.`);
 
 	if (!hayApartado)
 		problemas.push("No hay ningún apartado en «##». El índice lateral del artículo se construye con ellos, así que saldría sin índice.");
@@ -224,8 +302,12 @@ const main = async () => {
 
 	const respuesta = await res.json().catch(() => ({}));
 
-	if (!res.ok)
-		salir(`El gestor lo ha rechazado (${res.status}): ${respuesta?.error ?? "sin detalle"}`);
+	if (!res.ok) {
+		const detalle = Array.isArray(respuesta?.errores)
+			? `\n${respuesta.errores.map((e) => `  · ${e}`).join("\n")}`
+			: "";
+		salir(`El gestor lo ha rechazado (${res.status}): ${respuesta?.error ?? "sin detalle"}${detalle}`);
+	}
 
 	console.log("\nEnviado. Está en el panel como borrador, sin publicar.");
 	if (respuesta?.slug) console.log(`Dirección: ${respuesta.slug}`);
