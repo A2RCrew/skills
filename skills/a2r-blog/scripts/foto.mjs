@@ -17,11 +17,32 @@
  * pasa a `enviar.mjs --foto-id`, y también lo que va dentro del marcador
  * ![texto](medio:ID) si la imagen es para el cuerpo y no para la portada.
  *
+ * Las dos cosas pasan por el gestor y con tu clave: la propuesta la pide el
+ * gestor al generador de brand voice, que es quien sabe hacerla, y el secreto
+ * entre los dos se queda en el servidor.
+ *
  * Variables de entorno:
- *   BRAND_VOICE_URL       de dónde sale la foto, p. ej. https://voice.a2r.com
- *   BLOG_CMS_URL          a dónde se sube, p. ej. https://a2r.com
- *   BLOG_INTAKE_SECRET    el secreto compartido, lo usan los dos
+ *   BLOG_CMS_URL     el gestor, p. ej. https://a2r.com
+ *   BLOG_API_KEY     la clave de tu cuenta del gestor
  */
+
+const credenciales = () => {
+	const base = process.env.BLOG_CMS_URL?.replace(/\/+$/, "");
+	const clave = process.env.BLOG_API_KEY;
+	if (!base || !clave)
+		salir(
+			"Faltan BLOG_CMS_URL y BLOG_API_KEY.\n" +
+				"La clave se genera en el panel del blog (/admin): en tu cuenta,\n" +
+				"marca «Habilitar Clave API», cópiala y guarda.",
+		);
+	return {
+		base,
+		cabeceras: {
+			"Content-Type": "application/json",
+			Authorization: `users API-Key ${clave}`,
+		},
+	};
+};
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { extname } from "node:path";
@@ -66,29 +87,23 @@ const proponer = async (dado) => {
 
 	if (!titulo) salir("Falta --titulo: la foto se compone a partir de él.");
 
-	const base = process.env.BRAND_VOICE_URL?.replace(/\/+$/, "");
-	const secreto = process.env.BLOG_INTAKE_SECRET;
-	if (!base || !secreto)
-		salir("Faltan BRAND_VOICE_URL y BLOG_INTAKE_SECRET.");
+	const { base, cabeceras } = credenciales();
 
 	console.log("Pidiendo la foto. Tarda un poco.");
 
-	const res = await fetch(`${base}/api/blog/foto`, {
+	const res = await fetch(`${base}/cms-api/escribir/foto`, {
 		method: "POST",
-		headers: {
-			"Content-Type": "application/json",
-			"x-blog-intake-secret": secreto,
-		},
+		headers: cabeceras,
 		body: JSON.stringify({ titulo, entradilla }),
-	}).catch((err) => salir(`No se pudo llegar al generador: ${err?.message ?? err}`));
+	}).catch((err) => salir(`No se pudo llegar al gestor: ${err?.message ?? err}`));
 
 	const cuerpo = await res.json().catch(() => ({}));
 	if (!res.ok)
-		salir(`El generador no dio la foto (${res.status}): ${cuerpo?.error ?? "sin detalle"}`);
+		salir(`No llegó la foto (${res.status}): ${cuerpo?.error ?? "sin detalle"}`);
 
 	const dataUrl = cuerpo?.dataUrl;
 	if (typeof dataUrl !== "string" || !dataUrl.startsWith("data:"))
-		salir("El generador no devolvió una imagen.");
+		salir("El gestor no devolvió una imagen.");
 
 	/*
 	 * La extensión la manda la imagen, no el nombre que se haya pedido. El
@@ -137,16 +152,11 @@ const subir = async (dado) => {
 		salir(`No puedo leer ${fichero}.`);
 	}
 
-	const base = process.env.BLOG_CMS_URL?.replace(/\/+$/, "");
-	const secreto = process.env.BLOG_INTAKE_SECRET;
-	if (!base || !secreto) salir("Faltan BLOG_CMS_URL y BLOG_INTAKE_SECRET.");
+	const { base, cabeceras } = credenciales();
 
 	const res = await fetch(`${base}/cms-api/blog-intake/foto`, {
 		method: "POST",
-		headers: {
-			"Content-Type": "application/json",
-			"x-blog-intake-secret": secreto,
-		},
+		headers: cabeceras,
 		body: JSON.stringify({
 			dataUrl: `data:${tipo};base64,${bytes.toString("base64")}`,
 			alt,

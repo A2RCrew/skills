@@ -17,15 +17,19 @@
  *
  *   --solo-validar   comprueba y no manda nada
  *   --slug           dirección propia; por defecto se saca del título
+ *   --origen         redaccion (por defecto) o generador
  *
  * Necesita dos variables de entorno:
- *   BLOG_CMS_URL          https://a2r.com
- *   BLOG_INTAKE_SECRET    el secreto compartido con el gestor
+ *   BLOG_CMS_URL     https://a2r.com
+ *   BLOG_API_KEY     la clave de tu cuenta del gestor; con ella el artículo
+ *                    llega a tu nombre en «Lo escribió»
  */
 
 import { readFileSync } from "node:fs";
 
 const RUTA = "/cms-api/blog-intake";
+
+const ORIGENES = ["redaccion", "generador"];
 
 const PILARES = [
 	"catalogo-al-aula",
@@ -143,6 +147,16 @@ const main = async () => {
 	if (categoria && categoria !== true && !PILARES.includes(categoria))
 		salir(`«${categoria}» no es un pilar. Son: ${PILARES.join(", ")}`);
 
+	/*
+	 * De dónde sale el artículo. Lo que escribes con esta skill es redacción
+	 * propia, que es lo que el gestor apunta si no se le dice nada. «generador»
+	 * es para cuando el texto viene entero del generador de brand voice y aquí
+	 * solo se manda.
+	 */
+	const origen = dado.origen;
+	if (origen !== undefined && !ORIGENES.includes(origen))
+		salir(`«${origen}» no es un origen. Son: ${ORIGENES.join(", ")}`);
+
 	let markdown;
 	try {
 		markdown = readFileSync(dado.fichero, "utf8");
@@ -167,19 +181,21 @@ const main = async () => {
 	}
 
 	const base = process.env.BLOG_CMS_URL?.replace(/\/+$/, "");
-	const secreto = process.env.BLOG_INTAKE_SECRET;
+	const clave = process.env.BLOG_API_KEY;
 
-	if (!base || !secreto)
+	if (!base || !clave)
 		salir(
 			"Faltan las credenciales del gestor.\n" +
-				"  BLOG_CMS_URL        la dirección del blog, por ejemplo https://a2r.com\n" +
-				"  BLOG_INTAKE_SECRET  el secreto compartido\n" +
-				"Pídeselas a quien lleve el panel.",
+				"  BLOG_CMS_URL   la dirección del blog, por ejemplo https://a2r.com\n" +
+				"  BLOG_API_KEY   la clave de tu cuenta del gestor\n" +
+				"La clave se genera en el panel del blog (/admin): en tu cuenta,\n" +
+				"marca «Habilitar Clave API», cópiala y guarda.",
 		);
 
 	const cuerpo = { title: titulo, summary: entradilla, markdown };
 	if (categoria && categoria !== true) cuerpo.category = categoria;
 	if (dado.slug && dado.slug !== true) cuerpo.slug = dado.slug;
+	if (origen) cuerpo.origen = origen;
 
 	/*
 	 * La foto destacada es obligatoria para publicar, así que un artículo que
@@ -198,7 +214,7 @@ const main = async () => {
 			method: "POST",
 			headers: {
 				"Content-Type": "application/json",
-				"x-blog-intake-secret": secreto,
+				Authorization: `users API-Key ${clave}`,
 			},
 			body: JSON.stringify(cuerpo),
 		});

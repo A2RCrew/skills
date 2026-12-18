@@ -116,13 +116,21 @@ El script **revisa el formato antes de mandar nada** y, si algo no encaja, te di
 línea y por qué. Con `--solo-validar` comprueba y no envía. La categoría es opcional —se
 puede elegir en el panel— pero ponla si la sabes.
 
-Necesita dos variables de entorno:
+Lo escrito con esta skill llega con origen **«Redacción propia»**. Si el texto viene
+entero del generador de brand voice y aquí solo se manda, añade `--origen generador`.
+
+Los dos scripts necesitan dos variables de entorno:
 
 | Variable | Qué es |
 |---|---|
 | `BLOG_CMS_URL` | La dirección del blog, por ejemplo `https://a2r.com` |
-| `BRAND_VOICE_URL` | De dónde sale la foto, por ejemplo `https://voice.a2r.com` |
-| `BLOG_INTAKE_SECRET` | El secreto compartido, lo usan los dos |
+| `BLOG_API_KEY` | La clave de tu cuenta del gestor |
+
+**La clave es de cada persona.** Se genera una vez en el panel del blog (`/admin`):
+entras con tu cuenta de Google de A2R, abres tu cuenta (arriba a la derecha), marcas
+**«Habilitar Clave API»**, la copias y guardas. Solo se ve al generarla; si se pierde,
+se genera otra. Con ella el artículo queda a tu nombre en el panel, en **«Lo
+escribió»**. No la pegues en el chat ni en el artículo: va en el entorno.
 
 Si no están, el script lo dice y no manda nada.
 
@@ -138,7 +146,7 @@ te lo pidió sepa que el artículo todavía no está en la web.
 - **No hay figuras ni piezas interactivas.** El cuerpo no admite SVG ni nada con
   comportamiento. Si el artículo pide un gráfico, hoy la salida es una imagen subida a
   «Medios» y referenciada con su marcador.
-- **El envío no sabe quién eres.** El secreto es del servidor, compartido. Mientras siga
-  así, el panel no puede registrar quién escribió cada artículo.
+- **Quién lo escribió es un dato interno.** El panel lo apunta por tu clave, pero en la
+  web no sale: firma la casa.
 - **La firma pública es de la casa.** El artículo sale a nombre de A2R, que es el valor
   por defecto del gestor. No lo cambies salvo que te lo pidan.
