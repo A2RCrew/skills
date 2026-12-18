@@ -267,7 +267,7 @@ const main = async () => {
 				"  BLOG_CMS_URL   la dirección del blog, por ejemplo https://a2r.com\n" +
 				"  BLOG_API_KEY   la clave de tu cuenta del gestor\n" +
 				"La clave se genera en el panel del blog (/admin): en tu cuenta,\n" +
-				"marca «Habilitar Clave API», cópiala y guarda.",
+				"pulsa «Generar Nueva Clave API», cópiala y dale a «Guardar».",
 		);
 
 	const cuerpo = { title: titulo, summary: entradilla, markdown };

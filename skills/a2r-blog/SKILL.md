@@ -129,8 +129,8 @@ Los dos scripts necesitan dos variables de entorno:
 | `BLOG_API_KEY` | La clave de tu cuenta del gestor |
 
 **La clave es de cada persona.** Se genera una vez en el panel del blog (`/admin`):
-entras con tu cuenta de Google de A2R, abres tu cuenta (arriba a la derecha), marcas
-**«Habilitar Clave API»**, la copias y guardas. Solo se ve al generarla; si se pierde,
+entras con tu cuenta de Google de A2R, abres tu cuenta (arriba a la derecha), pulsas
+**«Generar Nueva Clave API»**, la copias y le das a **«Guardar»**. Solo se ve al generarla; si se pierde,
 se genera otra. Con ella el artículo queda a tu nombre en el panel, en **«Lo
 escribió»**. No la pegues en el chat ni en el artículo: va en el entorno.
 

@@ -33,7 +33,7 @@ const credenciales = () => {
 		salir(
 			"Faltan BLOG_CMS_URL y BLOG_API_KEY.\n" +
 				"La clave se genera en el panel del blog (/admin): en tu cuenta,\n" +
-				"marca «Habilitar Clave API», cópiala y guarda.",
+				"pulsa «Generar Nueva Clave API», cópiala y dale a «Guardar».",
 		);
 	return {
 		base,
