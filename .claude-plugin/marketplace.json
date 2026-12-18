@@ -17,6 +17,13 @@
       "tags": ["a2r", "linear", "linear-cli", "linear-mcp", "issues", "metodologia"]
     },
     {
+      "name": "a2r-blog",
+      "source": "./skills/a2r-blog",
+      "description": "Artículos para el blog de a2r.com con la voz de marca y la línea editorial de A2R: los escribe, los revisa contigo y los deja como borrador en el panel del blog.",
+      "category": "writing",
+      "tags": ["a2r", "blog", "articulo", "brand-voice"]
+    },
+    {
       "name": "a2r-brand-design-system",
       "source": "./skills/a2r-brand-design-system",
       "description": "A2R brand design system: color palettes, typography, logo usage, UI component specs, design tokens, and light/dark theming for any A2R visual or UI work.",

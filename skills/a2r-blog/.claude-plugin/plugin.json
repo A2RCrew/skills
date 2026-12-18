@@ -1,0 +1,10 @@
+{
+  "name": "a2r-blog",
+  "description": "Artículos para el blog de a2r.com con la voz de marca y la línea editorial de A2R: los escribe, los revisa contigo y los deja como borrador en el panel, con foto destacada y figuras SVG.",
+  "version": "1.0.0",
+  "author": {
+    "name": "A2RCrew"
+  },
+  "dependencies": ["a2r-brand-voice"],
+  "keywords": ["a2r", "blog", "artículo", "post", "payload", "brand-voice"]
+}
