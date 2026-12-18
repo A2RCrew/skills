@@ -18,17 +18,32 @@ template/        — SKILL.md template for creating new skills
 
 This marketplace lives in TWO repos that must stay in sync:
 
-- `A2RCrew/skills` (public, remote `origin`) — source of truth; all PRs and
-  development happen here.
-- `A2RCrew/a2r` (private, remote `private`) — read-only mirror consumed by the
-  claude.ai organization marketplace sync (claude.ai only accepts private or
-  internal repos). Never commit directly to it.
+- `A2RCrew/skills` (public, remote `origin`) — source of truth for every public
+  skill; all their PRs and development happen here.
+- `A2RCrew/a2r` (private, remote `private`) — consumed by the claude.ai
+  organization marketplace sync (claude.ai only accepts private or internal
+  repos). It is `A2RCrew/skills` **plus** internal-only skills that must never
+  reach the public repo. Those skills, and their `marketplace.json` entries, are
+  developed directly in `A2RCrew/a2r`; nothing else is committed there.
 
-**IMPORTANT — after every merge to `main`, sync the mirror:**
+Because `A2RCrew/a2r` carries commits the public repo does not have, a plain
+`git push private main` is rejected, and `--force` would delete the internal
+skills. Never force-push to `private`.
+
+**IMPORTANT — after every merge to `main`, sync the mirror by merging:**
 
 ```bash
-git checkout main && git pull origin main && git push private main
+git fetch origin private
+git checkout -B mirror private/main
+git merge origin/main
+git push private mirror:main
+git checkout main && git branch -D mirror
 ```
+
+On conflicts, take the public version (`git checkout --theirs -- <path>`) for
+every path that exists in `A2RCrew/skills`, and keep the internal skills and
+their `marketplace.json` entries. Then run `claude plugin validate .` before
+pushing.
 
 If the `private` remote is missing locally, add it first:
 
@@ -145,7 +160,8 @@ claude plugin validate . && claude plugin validate skills/my-new-skill/
 1. Branch off `main`, make changes, open a PR against `A2RCrew/skills`
 2. Run `claude plugin validate .` (and per-plugin validation if manifests changed)
 3. Merge the PR
-4. Sync the private mirror: `git checkout main && git pull origin main && git push private main`
+4. Sync the private mirror by merging `origin/main` into `private/main` (see
+   "Public repo + private mirror"); never a plain or forced push
 
 ## Language
 

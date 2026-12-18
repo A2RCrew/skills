@@ -11,10 +11,11 @@ This marketplace lives in **two repositories** that must stay in sync:
 | Repo | Visibility | Purpose |
 |---|---|---|
 | [`A2RCrew/skills`](https://github.com/A2RCrew/skills) | Public | Source of truth. All development, PRs, and reviews happen here. |
-| [`A2RCrew/a2r`](https://github.com/A2RCrew/a2r) | Private | Mirror consumed by the claude.ai organization marketplace sync (Cowork / web). claude.ai only syncs marketplaces from **private or internal** repos, so this mirror exists solely for that. |
+| [`A2RCrew/a2r`](https://github.com/A2RCrew/a2r) | Private | Consumed by the claude.ai organization marketplace sync (Cowork / web). claude.ai only syncs marketplaces from **private or internal** repos. It holds everything in `A2RCrew/skills` plus internal-only skills. |
 
-> ⚠️ **Never commit directly to `A2RCrew/a2r`.** It is a read-only mirror of
-> `main`. Any change pushed only there will be overwritten by the next sync.
+> ⚠️ **Only internal-only skills are committed directly to `A2RCrew/a2r`.**
+> Every public skill is developed in `A2RCrew/skills` and reaches the mirror by
+> merge. Never force-push to `private`: it would delete the internal skills.
 
 ### One-time setup per teammate
 
@@ -30,18 +31,21 @@ git remote add private git@github.com:A2RCrew/a2r.git
 
 1. Create a branch off `main`, make your changes, open a PR against
    `A2RCrew/skills`, and merge it.
-2. Update your local `main` and **push to BOTH remotes**:
+2. **Merge `main` into the private mirror** and push it:
 
 ```bash
-git checkout main
-git pull origin main
-git push private main        # ← keeps the claude.ai marketplace up to date
+git fetch origin private
+git checkout -B mirror private/main
+git merge origin/main          # on conflicts, keep the public version of public paths
+git push private mirror:main   # ← keeps the claude.ai marketplace up to date
+git checkout main && git branch -D mirror
 ```
 
-The claude.ai organization marketplace has auto-sync enabled on
-`A2RCrew/a2r`, so members receive the update as soon as `private` is pushed.
-If you forget the `git push private main`, the web marketplace serves stale
-plugins even though GitHub shows your change as merged.
+A plain `git push private main` is rejected, because the mirror carries
+internal-only commits. The claude.ai organization marketplace has auto-sync
+enabled on `A2RCrew/a2r`, so members receive the update as soon as `private`
+is pushed. If you skip this step, the web marketplace serves stale plugins even
+though GitHub shows your change as merged.
 
 ## Install
 
@@ -189,11 +193,8 @@ claude plugin validate . && claude plugin validate skills/my-new-skill/
 ```
 
 6. Open a PR against `A2RCrew/skills`, merge it, and then **sync the private
-   mirror** (see [Publishing workflow](#publishing-workflow-always-follow-this)):
-
-```bash
-git checkout main && git pull origin main && git push private main
-```
+   mirror** by merging `main` into it, as in
+   [Publishing workflow](#publishing-workflow-always-follow-this).
 
 ## Skill structure
 
