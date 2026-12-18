@@ -34,7 +34,7 @@ git remote add private git@github.com:A2RCrew/a2r.git
 2. **Merge `main` into the private mirror** and push it:
 
 ```bash
-git fetch origin private
+git fetch --multiple origin private
 git checkout -B mirror private/main
 git merge origin/main          # on conflicts, keep the public version of public paths
 git push private mirror:main   # ← keeps the claude.ai marketplace up to date

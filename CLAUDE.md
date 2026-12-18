@@ -33,7 +33,7 @@ skills. Never force-push to `private`.
 **IMPORTANT — after every merge to `main`, sync the mirror by merging:**
 
 ```bash
-git fetch origin private
+git fetch --multiple origin private
 git checkout -B mirror private/main
 git merge origin/main
 git push private mirror:main
