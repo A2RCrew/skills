@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vídeo A2R</title>
+<link rel="icon" href="/marca/brand/BrandSymbol_CoreBlue.svg">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="/" data-ir="inicio"><img src="/marca/brand/LogoMark_SolidBlack.svg" alt="A2R"><span>Vídeo</span></a>
+  <ol class="etapas" id="etapas" hidden>
+    <li data-etapa="encargo"><b>1</b>Encargo</li>
+    <li data-etapa="video"><b>2</b>Vídeo</li>
+    <li data-etapa="exportar"><b>3</b>Exportar</li>
+  </ol>
+  <span class="hueco"></span>
+  <button class="boton fantasma" id="botonLogin" >Iniciar sesión para capturas</button>
+</header>
+<main id="app"></main>
+<div class="aviso" id="aviso" hidden></div>
+<dialog id="dialogoLogin" class="dialogo" aria-labelledby="tituloLogin">
+  <form method="dialog" id="formLogin">
+    <p class="antetitulo">Una sola vez</p>
+    <h2 id="tituloLogin">Inicia sesión para las capturas</h2>
+    <p class="suave">El estudio graba el producto con su propio Chrome, que no comparte tus sesiones. Si la web pide usuario y contraseña (por ejemplo, el Framework), entra aquí una vez:</p>
+    <ol class="suave">
+      <li>Pulsa <b>Abrir Chrome</b>: se abre una ventana delante con la web.</li>
+      <li>Entra con tu cuenta como siempre.</li>
+      <li>Cierra esa ventana. La sesión queda guardada para las capturas y los recorridos.</li>
+    </ol>
+    <label class="campo" for="urlLogin">Web en la que entrar</label>
+    <input id="urlLogin" class="entrada" type="text" placeholder="https://…" required>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px">
+      <button class="boton fantasma" value="cancelar" formnovalidate>Cancelar</button>
+      <button class="boton primario" value="abrir" id="abrirLogin">Abrir Chrome</button>
+    </div>
+  </form>
+</dialog>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

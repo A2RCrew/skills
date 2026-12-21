@@ -1,0 +1,21 @@
+{
+  "name": "a2r-video-engine",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "@phosphor-icons/react": "2.1.10",
+    "@remotion/bundler": "4.0.533",
+    "@remotion/renderer": "4.0.533",
+    "playwright-core": "^1.57.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.533"
+  },
+  "devDependencies": {
+    "@remotion/cli": "4.0.533",
+    "@types/react": "19.2.7",
+    "typescript": "5.9.3"
+  }
+}
