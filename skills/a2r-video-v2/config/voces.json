@@ -1,0 +1,51 @@
+{
+  "_nota": "Las dos voces fijas de A2R leen exactamente el mismo guion: solo cambia el timbre. La entonación la marca el tipo de vídeo (comercial o documentación/tutorial), no la voz.",
+  "modelo": "eleven_multilingual_v2",
+  "idioma": "es",
+  "femenina": {
+    "nombre": "Sulafat",
+    "proveedor": "gemini",
+    "voz": "Sulafat",
+    "idioma": "es-ES",
+    "modelo": "gemini-3.8-flash-tts"
+  },
+  "masculina": {
+    "nombre": "Gabriel Reyes",
+    "proveedor": "elevenlabs",
+    "id": "gGr0c5znjcZfTNIRdJZ1"
+  },
+  "tonos": {
+    "comercial": {
+      "stability": 0.45,
+      "similarity_boost": 0.8,
+      "style": 0.3,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "informativo": {
+      "stability": 0.7,
+      "similarity_boost": 0.8,
+      "style": 0.1,
+      "use_speaker_boost": true,
+      "speed": 0.9
+    }
+  },
+  "semilla": 2026,
+  "pausas": {
+    "comercial": 0.45,
+    "informativo": 0.75
+  },
+  "_pausas": "Silencio (s) entre frases. Cada frase se graba aparte y se une con este silencio, para que la voz respire.",
+  "pronunciacion": {
+    "_nota": "Cómo debe decir la voz algunas palabras. Solo cambia el audio; en pantalla y en los subtítulos se escriben igual.",
+    "A2R": "A dos erre",
+    "listening": "lísenin",
+    "Framework": "fréimuork"
+  },
+  "estilos": {
+    "_nota": "Entonación de Sulafat (Gemini) según el tipo de vídeo.",
+    "comercial": "Locutora española de un anuncio de producto. Tono entusiasta, enérgico y cercano, con una sonrisa que se nota; ritmo ágil y con chispa, sin atropellarse; pronunciación clara de España.",
+    "informativo": "Locutora española de un vídeo tutorial. Tono cercano, seguro y tranquilo; ritmo pausado, sin prisa, marcando bien cada paso; pronunciación clara de España."
+  },
+  "_tonos": "Ajustes de ElevenLabs (Gabriel) según el tipo de vídeo."
+}

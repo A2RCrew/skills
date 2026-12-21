@@ -66,11 +66,11 @@
       "tags": ["a2r", "git", "commit", "hooks", "pull-request"]
     },
     {
-      "name": "a2r-product-video",
-      "source": "./skills/a2r-product-video",
-      "description": "Genera videos de demostracion de producto con el formato estandar de A2R: graba un modulo con Playwright (viewport limpio, sin navegador, con cursor) y lo monta en Remotion con la marca A2R (intro, rotulos por paso, interstitial de proceso, scroll de documentos, cierre), 1920x1080 y sin audio. Tambien hace el walkthrough de producto para clientes, con narracion (Gemini TTS, voz Sulafat) y musica opcional.",
+      "name": "a2r-video-v2",
+      "source": "./skills/a2r-video-v2",
+      "description": "Videos corporativos de A2R guiados por preguntas en el chat: comerciales (estilo Podcast, ritmo dinamico) o tutoriales (estilo Corrector, ritmo calmado), con grabacion real del producto, locucion (Sulafat o Gabriel Reyes), musica de A2R y exportacion a MP4, MOV, WebM o GIF.",
       "category": "design",
-      "tags": ["a2r", "video", "demo", "walkthrough", "playwright", "remotion", "screencast"]
+      "tags": ["a2r", "video", "tutorial", "comercial", "remotion", "playwright", "voiceover"]
     },
     {
       "name": "a2r-presentaciones",
