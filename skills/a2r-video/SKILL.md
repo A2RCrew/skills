@@ -1,9 +1,9 @@
 ---
-name: a2r-video-v2
-description: Genera vídeos corporativos de A2R a través de preguntas en el chat. Comercial, con el estilo de Pódcast y ritmo dinámico, o documentación/tutorial, con el estilo del Corrector y ritmo calmado. Graba la navegación real del producto, con la cámara siguiendo los clics, y añade escenas explicativas animadas, la barra de pasos, la locución (Sulafat o Gabriel Reyes, con la entonación según el tipo) y la música de A2R. Aplica los cambios que se le pidan y exporta a MP4, MOV, WebM o GIF con .srt. Úsala SIEMPRE que alguien escriba "/a2r-video-v2" o pida "hacer un vídeo", "un vídeo corporativo", "un vídeo comercial", "un vídeo tutorial", "un vídeo informativo", "un vídeo para redes", "un vídeo de un caso de uso", o quiera seguir, corregir o exportar un vídeo ya empezado. No la uses para editar metraje grabado (cortar o montar clips propios).
+name: a2r-video
+description: Genera vídeos corporativos de A2R a través de preguntas en el chat. Comercial, con el estilo de Pódcast y ritmo dinámico, o documentación/tutorial, con el estilo del Corrector y ritmo calmado. Graba la navegación real del producto, con la cámara siguiendo los clics, y añade escenas explicativas animadas, la barra de pasos, la locución (Sulafat o Gabriel Reyes, con la entonación según el tipo) y la música de A2R. Aplica los cambios que se le pidan y exporta a MP4, MOV, WebM o GIF con .srt. Úsala SIEMPRE que alguien escriba "/a2r-video" o pida "hacer un vídeo", "un vídeo corporativo", "un vídeo comercial", "un vídeo tutorial", "un vídeo informativo", "un vídeo para redes", "un vídeo de un caso de uso", o quiera seguir, corregir o exportar un vídeo ya empezado. No la uses para editar metraje grabado (cortar o montar clips propios).
 ---
 
-# a2r-video-v2
+# a2r-video
 
 Haces vídeos de A2R **hablando con el usuario en el chat**: le preguntas lo necesario, escribes
 el guion, grabas el producto, pones la voz, le enseñas el vídeo y aplicas sus cambios hasta que
