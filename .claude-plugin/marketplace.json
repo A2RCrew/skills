@@ -66,8 +66,8 @@
       "tags": ["a2r", "git", "commit", "hooks", "pull-request"]
     },
     {
-      "name": "a2r-video-v2",
-      "source": "./skills/a2r-video-v2",
+      "name": "a2r-video",
+      "source": "./skills/a2r-video",
       "description": "Videos corporativos de A2R guiados por preguntas en el chat: comerciales (estilo Podcast, ritmo dinamico) o tutoriales (estilo Corrector, ritmo calmado), con grabacion real del producto, locucion (Sulafat o Gabriel Reyes), musica de A2R y exportacion a MP4, MOV, WebM o GIF.",
       "category": "design",
       "tags": ["a2r", "video", "tutorial", "comercial", "remotion", "playwright", "voiceover"]
